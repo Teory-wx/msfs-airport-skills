@@ -1,0 +1,7 @@
+{
+  "site": "SITE_A-20",
+  "rows": [
+    {"module": "terminal.bay", "variant": "west", "origin_m": [-24, 0, 0], "step_m": [6, 0, 0], "count": 8, "yaw_deg": 0},
+    {"module": "apron.mast", "variant": "M18", "origin_m": [-21, -6, 0], "step_m": [14, 0, 0], "count": 4, "yaw_deg": 0}
+  ]
+}

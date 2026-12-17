@@ -1,0 +1,16 @@
+{
+  "note": "Synthetic local rig for exercising units, limits and offset sampling. Replace all dimensions, door points and limits before use.",
+  "rig": {
+    "hinge_m": 1.0,
+    "lip_m": 2.0,
+    "limits": {"length_m": [12, 24], "tilt_deg": [-12, 12], "swivel_deg": [-25, 25], "cab_deg": [-40, 40]}
+  },
+  "offsets": {"x_m": [-0.5, 0, 0.5], "y_m": [-0.5, 0, 0.5], "yaw_deg": [-2, 0, 2]},
+  "stands": [
+    {"id": "sample", "hub_m": [0, 0, 5], "rest_deg": 0, "aircraft_ref_m": [20, 4]}
+  ],
+  "targets": [
+    {"name": "low", "door_offset_m": [1, -4], "sill_z_m": [2.5, 3], "contact_deg": 0},
+    {"name": "high", "door_offset_m": [2, -6], "sill_z_m": [3.5, 4], "contact_deg": 0}
+  ]
+}

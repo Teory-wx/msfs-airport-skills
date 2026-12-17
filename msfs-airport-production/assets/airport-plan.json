@@ -1,0 +1,74 @@
+{
+  "format": 1,
+  "note": "SITE_A 与 SITE_B 为占位符，不能作为机场标识发布。金属、灯杆和幕墙生成源随技能提供，其余路径用于说明字段。使用前替换场址代号、参数、源路径、包名、导出标识和许可。",
+  "modules": {
+    "finish.metal": {
+      "revision": "1.0", "scope": "shared", "source": "scripts/blender_modules.py", "rights": "pending"
+    },
+    "apron.mast": {
+      "revision": "1.0", "scope": "shared", "source": "scripts/module_geometry.py", "rights": "pending",
+      "requires": ["finish.metal"], "parameters": ["height_m", "heads"],
+      "bounds": {"height_m": {"min": 5, "max": 80}, "heads": {"integer": true, "min": 1, "max": 16}},
+      "anchors": ["base", "lamp_axis"]
+    },
+    "terminal.bay": {
+      "revision": "2.0", "scope": "shared", "source": "scripts/module_geometry.py", "rights": "pending",
+      "requires": ["finish.metal"], "parameters": ["width_m", "height_m", "panes"],
+      "bounds": {"width_m": {"min": 0.6, "max": 24}, "height_m": {"min": 0.6, "max": 15}, "panes": {"integer": true, "min": 1, "max": 24}},
+      "anchors": ["sill_left", "sill_right", "outside"]
+    },
+    "pbb.rotunda": {
+      "revision": "1.0", "scope": "shared", "source": "Library/pbb/rotunda.blend", "rights": "pending",
+      "requires": ["finish.metal"], "anchors": ["base", "pivot"]
+    },
+    "pbb.radial": {
+      "revision": "1.2", "scope": "shared", "source": "Library/pbb/rig.py", "rights": "pending",
+      "requires": ["pbb.rotunda"], "parameters": ["stow_m", "bridge_height_m"],
+      "anchors": ["pivot", "contact", "wheel_ground"]
+    },
+    "site_a.field": {
+      "revision": "1.0", "scope": "SITE_A", "source": "Sites/SITE_A/field.json", "rights": "pending"
+    },
+    "site_b.field": {
+      "revision": "1.0", "scope": "SITE_B", "source": "Sites/SITE_B/field.json", "rights": "pending"
+    }
+  },
+  "sites": {
+    "SITE_A-20": {
+      "icao": "SITE_A", "sim": "2020", "package": "demo-airport-site-a",
+      "groups": {
+        "SITE_A_Field": {"type": "BGL", "assets": [
+          {"module": "site_a.field", "variant": "remote"}
+        ]},
+        "SITE_A_Models": {"type": "ModelLib", "assets": [
+          {"module": "apron.mast", "variant": "M18", "params": {"height_m": 18, "heads": 3},
+           "guid": "b9cef200-34fb-4ecf-98aa-2b5edd255fd3", "instances": 4},
+          {"module": "terminal.bay", "variant": "west", "params": {"width_m": 6, "height_m": 4, "panes": 3},
+           "guid": "2d2c2917-ed05-49b0-a150-3d9465cbd9e6", "instances": 8}
+        ]}
+      }
+    },
+    "SITE_B-24": {
+      "icao": "SITE_B", "sim": "2024", "package": "demo-airport-site-b",
+      "groups": {
+        "SITE_B_Field": {"type": "Airport", "assets": [
+          {"module": "site_b.field", "variant": "contact"}
+        ]},
+        "SITE_B_Models": {"type": "ModelLib", "assets": [
+          {"module": "apron.mast", "variant": "M18", "params": {"height_m": 18, "heads": 3},
+           "guid": "388a6331-b414-48b3-83db-23a06bcc5aab", "instances": 6},
+          {"module": "terminal.bay", "variant": "south", "params": {"width_m": 8, "height_m": 5, "panes": 4},
+           "guid": "0494446d-c8a6-41bc-8949-86af07e2b332", "instances": 5}
+        ]},
+        "SITE_B_Bridges": {"type": "SimObject", "assets": [
+          {"module": "pbb.radial", "variant": "short", "params": {"stow_m": 15, "bridge_height_m": 5.6},
+           "title": "DEMO_SITE_B_PBB_S", "gates": [["GATE", 1, "NONE"], ["GATE", 2, "NONE"]],
+           "model_xml": "PackageSources/Bridges/PBB/model/short.xml", "instances": 2},
+          {"module": "pbb.radial", "variant": "long", "params": {"stow_m": 20, "bridge_height_m": 5.6},
+           "title": "DEMO_SITE_B_PBB_L", "gates": [["GATE", 3, "NONE"]],
+           "model_xml": "PackageSources/Bridges/PBB/model.long/long.xml", "instances": 1}
+        ]}
+      }
+    }
+  }
+}

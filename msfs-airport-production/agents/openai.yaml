@@ -1,0 +1,4 @@
+interface:
+  display_name: "MSFS 模块化机场与地景制作"
+  short_description: "模块化制作 MSFS 机场，优化低面数模型、PBR 贴图与 LOD，多视角排查穿模"
+  default_prompt: "请用 $msfs-airport-production 核对本场资料和可复用母件，按目标版 SDK 建立工作单与资产组，以低面数、共享贴图和法线烘焙试做样件，按视距比较各档成本和画面再批量制作。多视角检查模型和穿模，按影响范围复测，分别报告离线、构建和游戏实测结果。"

@@ -1,0 +1,17 @@
+# Publish only the installable skill and repository documentation.
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/msfs-airport-production/
+!/msfs-airport-production/SKILL.md
+!/msfs-airport-production/agents/
+!/msfs-airport-production/agents/openai.yaml
+!/msfs-airport-production/assets/
+!/msfs-airport-production/assets/*.json
+!/msfs-airport-production/assets/*.md
+!/msfs-airport-production/references/
+!/msfs-airport-production/references/*.md
+!/msfs-airport-production/references/*.json
+!/msfs-airport-production/scripts/
+!/msfs-airport-production/scripts/*.py
